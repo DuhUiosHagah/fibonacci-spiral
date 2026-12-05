@@ -1,64 +1,64 @@
-# 🌀 Espiral de Fibonacci
+# 🌀 Fibonacci Spiral
 
-Visualizador interativo da **espiral áurea**, feito em **C** com a biblioteca [raylib](https://www.raylib.com/).
+Interactive visualizer of the **golden spiral**, built in **C** with the [raylib](https://www.raylib.com/) library.
 
-O programa desenha a espiral passo a passo, quadrado por quadrado, e mostra como a razão entre termos consecutivos da sequência de Fibonacci se aproxima da **razão áurea (φ ≈ 1,618)**.
+The program draws the spiral step by step, square by square, and shows how the ratio between consecutive terms of the Fibonacci sequence approaches the **golden ratio (φ ≈ 1.618)**.
 
-![Captura de tela do programa](docs/screenshot.png)
+![Program screenshot](docs/screenshot.png)
 
-## Funcionalidades
+## Features
 
-- Animação da espiral sendo construída, com câmera que ajusta o zoom automaticamente
-- De 2 a 18 termos, ajustáveis em tempo real
-- Painel lateral com a sequência e a comparação **F(n) / F(n-1)** × **φ**
-- Botões para pausar, reiniciar a animação e ocultar os quadrados
-- Interface escura, com cores diferentes para cada termo
+- Animated spiral construction with an auto-zooming camera
+- From 2 to 18 terms, adjustable in real time
+- Side panel showing the sequence and the **F(n) / F(n-1)** × **φ** comparison
+- Buttons to pause, restart the animation, and hide the squares
+- Dark interface with distinct colors for each term
 
-## Controles
+## Controls
 
-| Ação | Teclado | Mouse |
+| Action | Keyboard | Mouse |
 |---|---|---|
-| Mais / menos termos | `→` / `←` | botões `+` / `-` |
-| Pausar / continuar | `Espaço` | botão **Pausar** |
-| Reiniciar animação | `R` | botão **Reiniciar animacao** |
+| More / fewer terms | `→` / `←` | `+` / `-` buttons |
+| Pause / resume | `Space` | **Pause** button |
+| Restart animation | `R` | **Restart animation** button |
 
-## Como compilar (Windows)
+## How to Build (Windows)
 
-**Requisitos:** um compilador `gcc` (MinGW-w64) e a raylib.
+**Requirements:** a `gcc` compiler (MinGW-w64) and raylib.
 
-1. Baixe a raylib em [github.com/raysan5/raylib/releases](https://github.com/raysan5/raylib/releases) (versão `win64_mingw-w64`) e extraia em `C:\raylib`.
-2. Na pasta do projeto, compile:
+1. Download raylib from [github.com/raysan5/raylib/releases](https://github.com/raysan5/raylib/releases) (`win64_mingw-w64` version) and extract it to `C:\raylib`.
+2. In the project folder, compile:
 
-```
+```bash
 gcc fibonacci_spiral.c -o fibonacci_spiral.exe -I C:\raylib\include -L C:\raylib\lib -lraylib -lopengl32 -lgdi32 -lwinmm
 ```
 
-3. Execute:
+3. Run:
 
-```
+```bash
 .\fibonacci_spiral.exe
 ```
 
-> Se mudar o código, compile de novo antes de executar.
+> If you modify the code, compile it again before running.
 
-## Como funciona
+## How It Works
 
-- **Sequência:** `F(1) = 1`, `F(2) = 1` e `F(n) = F(n-1) + F(n-2)`.
-- **Quadrados:** cada termo vira um quadrado de lado `F(n)`, encostado no lado seguinte do retângulo formado até ali (direita, topo, esquerda, base, e assim por diante).
-- **Espiral:** em cada quadrado desenha-se um arco de 90° com raio `F(n)`. Cada arco começa onde o anterior terminou, então a curva fica contínua.
-- **Razão áurea:** `F(n) / F(n-1)` tende a `φ = (1 + √5) / 2`. Com 18 termos, a diferença já fica na casa de `10⁻⁷`.
+- **Sequence:** `F(1) = 1`, `F(2) = 1`, and `F(n) = F(n-1) + F(n-2)`.
+- **Squares:** each term becomes a square of side `F(n)`, placed adjacent to the next side of the rectangle formed so far (right, top, left, bottom, and so on).
+- **Spiral:** inside each square, a 90° arc with radius `F(n)` is drawn. Each arc starts where the previous one ended, creating a continuous curve.
+- **Golden ratio:** `F(n) / F(n-1)` tends toward `φ = (1 + √5) / 2`. With 18 terms, the difference is already around `10⁻⁷`.
 
-## Estrutura
+## Project Structure
 
-```
+```text
 .
-├── fibonacci_spiral.c   # código-fonte completo
+├── fibonacci_spiral.c   # complete source code
 ├── docs/
-│   └── screenshot.png   # captura de tela usada neste README
+│   └── screenshot.png   # screenshot used in this README
 └── README.md
 ```
 
-## Tecnologias
+## Technologies
 
-- Linguagem **C**
-- [raylib](https://www.raylib.com/) para janela, desenho e entrada
+- **C** language
+- [raylib](https://www.raylib.com/) for windowing, drawing, and input
